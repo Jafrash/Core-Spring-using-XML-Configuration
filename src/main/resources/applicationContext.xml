@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <bean id = "msg" class="java.lang.String">
+        <constructor-arg value="Hello from SpringCotext"/>
+    </bean>
+
+    <bean id="helloService" class="org.example.HelloService">
+        <constructor-arg name="message" ref="msg"/>
+    </bean>
+
+    <bean id="upi" class="org.example.UPIPaymentService"/>
+    <bean id="expenseTracker" class="org.example.ExpenseTracker">
+        <property name="ps" ref="upi"/>
+    </bean>
+
+    <bean id="debitCard" class="org.example.DebitCardService"/>
+    <bean id="expenseTracker2" class="org.example.ExpenseTracker">
+        <property name="ps" ref="debitCard"/>
+    </bean>
+
+
+
+</beans>
